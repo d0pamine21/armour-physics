@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Armour Physics</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="logo"><span class="logo-mark">◆</span> Armour Physics</div>
+    <nav id="menus"></nav>
+    <div id="workspaces"></div>
+    <div class="spacer"></div>
+    <div id="topstats"></div>
+  </header>
+
+  <main id="main">
+    <section id="center">
+      <!-- Layout workspace: 3D viewport -->
+      <div id="viewportWrap" class="area">
+        <div id="viewport"></div>
+        <div id="vpHeader" class="area-header"></div>
+        <div id="toolbar"></div>
+        <canvas id="navGizmo"></canvas>
+        <div id="navButtons"></div>
+        <div id="vpInfo"></div>
+        <div id="opHeader"></div>
+        <div id="legend"></div>
+        <div id="sidebarN" class="hidden"></div>
+        <div id="eventLog"></div>
+      </div>
+      <!-- Shell Designer workspace -->
+      <div id="designerWrap" class="area hidden">
+        <div id="dsHeader" class="area-header"></div>
+        <div id="dsBody">
+          <div id="dsPalette"></div>
+          <div id="dsCanvasWrap"><canvas id="dsCanvas"></canvas><div id="dsInfo"></div><div id="dsHint"></div></div>
+        </div>
+      </div>
+    </section>
+    <div class="vsplit" id="splitR"></div>
+    <aside id="right">
+      <div id="outliner" class="area"></div>
+      <div class="hsplit" id="splitO"></div>
+      <div id="properties" class="area">
+        <div id="propTabs"></div>
+        <div id="propBody"></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer id="timeline" class="area"></footer>
+  <div id="statusbar"></div>
+</div>
+<div id="popupLayer"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/materials.js"></script>
+<script src="js/presets.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/builder.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/viewport.js"></script>
+<script src="js/widgets.js"></script>
+<script src="js/designer.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/ops.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
