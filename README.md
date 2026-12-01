@@ -4,7 +4,9 @@ A browser-based terminal-ballistics sandbox. Every object (shells, plates, explo
 
 ## Run it
 
-Open `index.html` in Chrome/Edge/Safari, or serve the folder:
+Live version: https://d0pamine21.github.io/armour-physics/
+
+To run locally, open `index.html` in Chrome/Edge/Safari, or serve the folder:
 
 ```bash
 python3 .claude/serve.py
