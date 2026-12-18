@@ -319,7 +319,7 @@
     const cam = app.vp.cam;
     lines.push(`<b>${cam.ortho ? 'Orthographic' : 'Perspective'}</b> · ${S.mode === 'edit' ? 'Edit Mode' : 'Object Mode'}` + (S.view.section ? ' · Section Y=0' : ''));
     const a = AP.activeObj();
-    if (a) lines.push(`(${S.selection.length}) <b>${a.name}</b>`);
+    if (a) lines.push(`(${S.selection.length}) <b>${W.esc(a.name)}</b>`);
     if (s) {
       lines.push(`t = <b>${app.displayTime.toFixed(2)} µs</b>` + (app.displayTime < s.t - 1e-6 ? ` (cache · computed to ${s.t.toFixed(1)})` : ''));
       lines.push(`${s.n.toLocaleString()} particles · h ${s.h.toFixed(2)} mm · dt ${(s.dt * 1000).toFixed(1)} ns`);

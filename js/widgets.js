@@ -18,6 +18,8 @@
     return e;
   };
   const el = W.el;
+  // Escape text before it goes into an HTML string (object names can come from opened scene files).
+  W.esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   const fmt = (v, prec, unit) => {
     if (v === null || v === undefined || Number.isNaN(v)) return '—';
