@@ -16,6 +16,13 @@
     return S;
   };
 
+  // A scene the app can load. A broken one must never be autosaved, or the app would fail on every start.
+  AP.isScene = function (d) {
+    const nums = (a) => Array.isArray(a) && a.length === 3 && a.every(Number.isFinite);
+    return !!d && Array.isArray(d.objects) && d.objects.every((o) => o && o.id && nums(o.position) && nums(o.rotation) &&
+      (o.type === 'armour' ? nums(o.size) : o.type === 'projectile' && Array.isArray(o.parts)));
+  };
+
   AP.applyMaterialOverrides = function (scene) {
     for (const id in AP.DEFAULT_MATERIALS) Object.assign(AP.MATERIALS[id], JSON.parse(JSON.stringify(AP.DEFAULT_MATERIALS[id])));
     const ov = scene.matOverrides || {};
@@ -75,7 +82,11 @@
 
   app.init = function () {
     const saved = AP.loadAutosave();
-    const scene = saved && saved.objects ? saved : AP.EXAMPLES.apfsds.make();
+    if (saved && !AP.isScene(saved)) { // keep a copy: the next edit overwrites the autosave
+      try { localStorage.setItem('armourphysics.scene.v1.unreadable', JSON.stringify(saved)); } catch (e) { /* ignore */ }
+      setTimeout(() => W.toast('The saved scene could not be read, so an example was loaded instead'), 600);
+    }
+    const scene = AP.isScene(saved) ? saved : AP.EXAMPLES.apfsds.make();
     scene.settings = AP.migrateSettings(Object.assign(AP.defaultSettings(), scene.settings || {}));
     st().scene = scene;
     AP.applyMaterialOverrides(scene);
@@ -372,12 +383,13 @@
       f.text().then((txt) => {
         let d;
         try { d = JSON.parse(txt); } catch (e) { W.toast('Not a valid JSON file'); return; }
+        if (!d || typeof d !== 'object') { W.toast('No scene objects in that file'); return; }
         if (shellOnly || (d.parts && !d.objects)) {
-          if (!d.parts) { W.toast('No shell parts in that file'); return; }
+          if (!Array.isArray(d.parts)) { W.toast('No shell parts in that file'); return; }
           AP.ops.addDesign(d); W.toast(`Imported shell "${d.name || 'Shell'}"`);
           return;
         }
-        if (!d.objects) { W.toast('No scene objects in that file'); return; }
+        if (!AP.isScene(d)) { W.toast('That file is not a valid scene'); return; }
         d.settings = AP.migrateSettings(Object.assign(AP.defaultSettings(), d.settings || {}));
         st().scene = d; AP.applyMaterialOverrides(d); st().selection = []; st().active = null;
         app.invalidate(); AP.commit('Open'); AP.ui.refresh(); setTimeout(() => AP.ops.frameAll(), 20);
